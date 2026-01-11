@@ -1,0 +1,32 @@
+db_settings:
+  uri: "mongodb://mongodb:27017"
+  db_name: "history_search"
+  storage_collection: "documents"
+
+spider_settings:
+  client_agent: "HistorySearchBot/1.0"
+  request_delay: 200
+  connection_timeout: 15
+  parallel_tasks: 10
+  depth_limit: 3
+  doc_limit: 1000
+  refresh_interval: 168
+
+origins:
+  - name: "Wikipedia_History"
+    initial_urls:
+      - "https://ru.wikipedia.org/wiki/История_России"
+      - "https://ru.wikipedia.org/wiki/Древняя_Русь"
+      - "https://ru.wikipedia.org/wiki/Российская_империя"
+      - "https://ru.wikipedia.org/wiki/СССР"
+      - "https://ru.wikipedia.org/wiki/Киевская_Русь"
+      - "https://ru.wikipedia.org/wiki/Великая_Отечественная_война"
+      - "https://ru.wikipedia.org/wiki/Московское_царство"
+      - "https://ru.wikipedia.org/wiki/Российская_Федерация"
+    enable_sitemap: false
+
+  - name: "History_RU"
+    initial_urls:
+      - "https://histrf.ru/"
+      - "https://histrf.ru/articles"
+    enable_sitemap: false
